@@ -1,0 +1,179 @@
+/* --- Base Styles and Compatibility Resets --- */
+:root {
+    --bg-color: #1e1e1e;
+    --card-bg: #2c2c2c;
+    --text-color: #e0e0e0;
+    --primary-color: #4a90e2;
+    --secondary-color: #50e3c2;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    padding: 16px;
+    margin: 0;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+h1, h3 {
+    color: white;
+}
+
+/* --- Layout and Responsiveness (Flexbox Grid) --- */
+.main-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.card {
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    flex: 1 1 400px; /* Responsive Flex item */
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px); /* Subtle hover animation */
+}
+
+.full-width-card {
+    flex-basis: 100%;
+}
+
+/* --- Webcam/Video Area Styling --- */
+#videoWrapper {
+    position: relative;
+    width: 100%;
+    /* Set a MINIMUM height to make the view area taller, e.g., 500px */
+    min-height: 500px; 
+    background-color: black;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+#video, #overlay {
+    display: block;
+    width: 100%;
+    height: 100%; /* Tell video to take 100% of parent height */
+    
+    /* This ensures the video fills the container completely, maintaining aspect ratio */
+    object-fit: cover; 
+}
+
+#overlay {
+    position: absolute;
+    left: 0;
+    top: 0;
+    pointer-events: none; /* Allows clicks to pass through canvas to elements below if any */
+}
+
+#canvas {
+    display: none; /* hidden capture canvas */
+}
+
+/* --- Control and Input Styling --- */
+.controls {
+    margin-top: 15px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+.btn-primary, .btn-secondary {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: var(--bg-color);
+}
+
+.btn-primary:hover {
+    background-color: #3a7bd5;
+    transform: scale(1.02);
+}
+
+.btn-secondary {
+    background-color: #555;
+    color: var(--text-color);
+}
+
+.btn-secondary:hover {
+    background-color: #666;
+    transform: scale(1.02);
+}
+
+.input-field, .input-field-small {
+    padding: 10px;
+    border-radius: 4px;
+    border: 1px solid #555;
+    background-color: #3c3c3c;
+    color: var(--text-color);
+}
+
+.input-field {
+    flex: 1; /* Input takes up available space */
+    min-width: 150px;
+}
+
+.input-field-small {
+    width: 80px;
+}
+
+.interval-label {
+    font-size: 0.9em;
+    margin-left: 10px;
+}
+
+/* --- Status Messages --- */
+.status-message {
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 4px;
+    background-color: #4CAF50; /* Green for success/info */
+    color: white;
+    opacity: 0.9;
+    /* subtle fade in animation */
+    animation: fadeIn 0.5s; 
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 0.9; transform: translateY(0); }
+}
+
+/* --- Image Results Area --- */
+#resultImg {
+    max-width: 100%;
+    height: auto;
+    margin-top: 15px;
+    border-radius: 4px;
+    /* subtle entry animation */
+    animation: fadeIn 0.5s ease-out; 
+}
+
+
+/* --- Compatibility/Accessibility --- */
+/* Respect user setting for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .card, .btn-primary, .btn-secondary, #resultImg, .status-message {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Face Detection + Recognition</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+<div class="container">
+    <h1>Face Detection & Recognition</h1>
+    <p>Upload images or use your webcam to detect, recognize, and register faces.</p>
+
+    <div class="main-grid">
+        
+        <!-- Section 1: Upload Image -->
+        <div class="card">
+            <h3>Upload Image</h3>
+            <div class="controls">
+                <input type="file" id="fileInput" accept="image/*"/>
+                <button id="detectBtn" class="btn-primary">Detect Faces</button>
+            </div>
+            <div class="result-area">
+                <img id="resultImg" alt="Detection result" />
+            </div>
+        </div>
+
+        <!-- Section 2: Register Person -->
+        <div class="card">
+            <h3>Register Person (Upload)</h3>
+            <div class="controls">
+                <input id="regName" placeholder="Enter Name" type="text" class="input-field" />
+                <input id="regFile" type="file" accept="image/*"/>
+                <button id="regBtn" class="btn-secondary">Register</button>
+            </div>
+            <div id="regMsg" class="status-message"></div>
+        </div>
+
+        <!-- templates/index.html -->
+        <!-- Section 3: Real-time Webcam -->
+        <div class="card full-width-card">
+            <h3>Real-time Webcam (Browser)</h3>
+            <div id="videoWrapper">
+                <!-- INCREASE WIDTH/HEIGHT HERE -->
+                <video id="video" width="640" height="280" autoplay muted playsinline></video>
+                <canvas id="overlay" width="640" height="280"></canvas>
+            </div>
+            <!-- Also update hidden capture canvas dimensions to match for quality -->
+            <canvas id="canvas" width="640" height="280"></canvas> <!-- hidden capture canvas -->
+
+            <div class="controls webcam-controls">
+                <button id="startWebcam" class="btn-primary">Start Webcam</button>
+                <button id="stopWebcam" class="btn-secondary">Stop Webcam</button>
+                <button id="captureRegister" class="btn-secondary">Register From Webcam</button>
+                <span class="interval-label">Interval(ms):</span> 
+                <input id="interval" type="number" value="250" min="50" max="2000" class="input-field-small"/>
+            </div>
+
+            <div id="status" class="status-message"></div>
+        </div>
+
+    </div>
+</div>
+
+<script src="/static/script.js"></script>
+</body>
+</html>
